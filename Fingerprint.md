@@ -26,7 +26,7 @@ keyMaker.setFailureCallback(new KeyMaker.KeyMakingFailureCallback() {
     }                                                                
 });                                                                  
 </code></pre>
- 이 과정은 splash에서 하는 것을 추천한다. 물론 구글의 예시에서는 로그인 액티비티에서 전부 실행된다. 그러므로 큰 상관은 없다.<br><br>
+<br><br>
 **2. 이 키가 유효한지를 검증한다.** 이 경우에도 단순히 **validate()** 를 호출하면 된다.
 <pre><code>
 boolean validated = KeyMaker.getInstance().validate();
