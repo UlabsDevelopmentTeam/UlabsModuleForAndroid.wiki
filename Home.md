@@ -4,6 +4,7 @@ Welcome to the UlabsModuleForAndroid wiki!
  * GPS
  * NFC
  * Network
+ * TTS(Text to Speech)
  * etc. Utils
 
 추후에 더 추가될 예정.
