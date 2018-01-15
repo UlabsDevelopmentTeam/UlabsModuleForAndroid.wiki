@@ -7,7 +7,7 @@
 <pre><code>
     ttsManager = TTSManager.getManager(context);
 </code></pre>
- - 이 때 유의해야 할 점은 위의 로직으로 매니져를 호출하고 나서 바로 speck()등의 api를 사용하면 작동하지 않는다. 왜냐하면, 생성자에서 TextToSpeech 객체를 생성할 때 OninitListener가 정의되는데, 이 리스너에 의한 callback이 실행되어야 비로소 TextToSpeech 객체를 사용할 수 있는지 아닌지의 여부가 결정되기 때문이다. 그러므로 반드시 TTSManager.getManager(context).speck() 형태의 호출은 피해야 한다.
+ - 이 때 유의해야 할 점은 위의 로직으로 매니져를 호출하고 나서 바로 speck()등의 api를 사용하면 작동하지 않는다. 왜냐하면, 생성자에서 TextToSpeech 객체를 생성할 때 OninitListener가 정의되는데, 이 리스너에 의한 callback이 실행되어야 비로소 TextToSpeech 객체를 사용할 수 있는지 아닌지의 여부가 결정되기 때문이다. 그러므로 TTSManager.getManager(context).speck() 형태의 호출은 피해야 한다.
  - 위의 경우를 피하기 위해서는 초기화 로직이 실행되는 부분에 위의 소스코드처럼 매니져 클래스를 정의하고, click, touch 같은 이벤트 콜백에서 speck() 등의 api를 호출하자.
 
 # API 소개
