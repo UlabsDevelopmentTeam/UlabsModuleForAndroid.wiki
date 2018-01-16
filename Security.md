@@ -13,8 +13,8 @@ ByteArrayOutputStream cipherText = new ByteArrayOutputStream();
 ByteArrayOutputStream decryptResult = new ByteArrayOutputStream();                                          
                                                                                                             
 try {                                                                                                       
-    AESEncryptor.encrypt(plainText.getBytes("UTF-8"), cipherText);//암호화                                          
-    AESEncryptor.decrypt(cipherText.toByteArray(), decryptResult);//복호화                                          
+    AESGenerator.encrypt(plainText.getBytes("UTF-8"), cipherText);//암호화                                          
+    AESGenerator.decrypt(cipherText.toByteArray(), decryptResult);//복호화                                          
                                                                                                             
     Log.i("ljm2006", "AES Raw : " + plainText + " Encrypt : " + cipherText + " Decrypt : " + decryptResult);
 } catch (UnsupportedEncodingException e) {                                                                  
