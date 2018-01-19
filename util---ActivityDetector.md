@@ -35,6 +35,7 @@ public class TestActivity extends Activity implements ActivityDetectionCallback 
    @Override
     protected void onDestroy() {
         super.onDestroy();
+        //callback 제거, 2.3.1 부터 추가
         ActivityDetector.getDetector((Application) getApplicationContext()).removeDetectionCallback();
     }
 
