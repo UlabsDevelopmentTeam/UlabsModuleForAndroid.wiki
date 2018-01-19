@@ -1,5 +1,5 @@
 # ActivityDetector
- - ActivityDetector는 MainActivity가 foreground/background 상태를 알아보기 위해 처음 고안했다. 
+ - ActivityDetector는 MainActivity가 foreground/background 상태인지를 알아보기 위해 처음 고안했다. 
  - 이 클래스는 액티비티가 start, stop, destroy 상태일 때 ActivityDetectionCallback을 발생시키며, 이 callback에 맞춰서 액티비티의 상태에 맞춘 로직을 실행 할 수 있다.
  - 앱이 background에서 foreground로 돌아오게 된 경우를 값으로 확인 할 수 있으며, 이를 이용하여 앱이 background->foreground 인 상태일 때의 로직을 실행시킬 수 있게 된다.
 ## 사용법
