@@ -36,4 +36,12 @@ gpsManager.setOnLocationChangeCallback(new LocationChangeCallback() {
 ### stopLoadingGPS()
  - loadGPSData()를 호출하면 주기적으로 위치 정보를 받으려고 시도하는데, 이는 배터리 소모를 높이게 되는 원인이 된다. 
  - 이 API를 호출하면 위치 정보 업데이트를 하지 않는다.
- - 예를 들어 하나의 Activity에서만만 gps정보를 받고 다른 액티비티에서는 받는 것을 원하지 않는다면, 받고자 하는 Activity의 onDestroy()에 이 API를 호출하면 된다. 
+ - 예를 들어 하나의 Activity에서만만 gps정보를 받고 다른 액티비티에서는 받는 것을 원하지 않는다면, 받고자 하는 Activity의 onDestroy()에 이 API를 호출하면 된다.
+ - 예시 
+<pre><code>
+@Override                                                                                         
+protected void onDestroy() {                                                                      
+    super.onDestroy();                                                                            
+    gpsManager.stopLoadingGPS();                                                                  
+}                                                                                                 
+</code></pre>
