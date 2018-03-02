@@ -1,0 +1,45 @@
+# HWPrinter 소개
+ - 이 모듈은 Ulabs에서 주로 사용하는 HP-083 프린터와 단말기를 USB로 연결시 상호작용 할 수 있게 하는 모듈이다.
+ - 이 모듈은 프린터 기기의 제약사항으로 인해 유의해야할 사항이 많다. 개발시 주의사항을 반드시 명심하자!
+ - 이 모듈은 두가지 패키지로 나누어져 있으며 내용은 다음과 같다.
+     * util : 프린트 작업을 수행하기 위한 class 및 프린터의 USB권한을 획득하기 위한 class
+     * view : 프린트를 할 내용을 customizing하기 위해 사용하는 custom view class들이 존재
+ - 프린팅을 하기 위해서 구현해야하는 순서는 다음과 같다
+   1) 프린팅 되는 layout 생성<br>
+   2) layout의 내용을 Bitmap객체로 변환<br>
+   3) Bitmap 객체를 이용하여 프린팅 API 호출<br>
+
+## 1. Printing 되는 layout 구성
+ - 이 모듈을 사용하여 프린팅 하기 위해서는 가장 먼저 프린팅의 대상이 되는 Bitmap 객체를 만드는 것이다.
+ - 이를 만들기 위해서는 우선 Bitmap 객체가 될 레이아웃을 미리 구성해야 한다. 그런데 프린터의 제약사항 때문에 기존에 안드로이드에서 제공하는 Widget들은 사용할 수 없다. 그러므로 view 패키지에 있는 커스텀뷰들을 활용하여 레이아웃을 구성해야 한다.
+ - 모듈에서 현재 제공하는 뷰 들은 다음과 같다. 자세한 내용은 뒤에서 소개한다.
+     * HWPrintTextView - TextView와 같은 역할
+     * HWPrintLineView - 가로 줄을 그릴 때 사용
+     * HWBarcodeView - 바코드를 생성할 때 사용
+
+### Layout 구성시 유의 사항
+1. 레이아웃의 background속성을 반드시 White(#ffffff)로 지정해야 한다.
+2. 레이아웃이 들어가는 최상단 부모에 xmlns:app="http://schemas.android.com/apk/res-auto" 를 추가한다.
+3. 레이아웃의 width, height는 px 값으로 설정해야 하며, 특히 height값은 480px를 넘지 않는 것을 권장한다. 왜냐하면 프린트되는 종이의 사이즈 때문이며, 종이 사이즈를 넘어가게되면 비정상적으로 출력된다.
+4. 기존의 margin, padding, gravity 속성은 경우에 따라서 사용해도 된다. 다만 Preview에서 이상하게 출력되거나 의도치 않는 결과가 나올 가능성이 있다.
+5. AndroidStudio의 버그로 인해 뷰의 내용이 지정한 px영역을 넘어가는 경우가 있다. 그러나 출력물은 의도된 대로 나올 것이다. 그러므로 유의해서 레이아웃을 구성하자.
+### Custom View 소개
+### HWPrintTextView
+ - 기본적인 TextView역할을 한다.
+ - 속성
+    * app:text => 입력될 텍스트를 설정한다.
+    * app:textSize => 텍스트의 size를 설정한다. <px단위>, default = 50px
+    * app:Align => 텍스트의 정렬을 설정한다. <"center","left","right"> 중 하나로 설정한다. default = "center"
+    * app:textStyle => 텍스트의 Style을 설정한다 <"normal","bold"> 중 하나로 설정한다. default = "normal"
+    * app:textColorMode => 텍스트의 색상을 설정한다. 프린터 제약으로 인해 <"white","black"> 중 하나로 설정해야 한다. "black"이 기본값이다.
+### HWLineView
+ - 가로줄을 그리는데 사용되는 단순한 뷰이다.
+ - 속성
+    * app:Linethickness => 줄의 두께를 설정한다. 정수를 입력하며 단위는 px이다. default = "1"
+### HWBarcodeView
+ - 바코드를 그리는데 사용되는 뷰이다.
+ - 속성
+    * app:code => 바코드로 표시될 string값을 설정한다. 이 값을 설정하지 않으면 아무것도 나오지 않는다.
+    * app:barcodeWidth => 바코드의 넓이를 설정한다. <px단위> default = 100px
+    * app:barcodeHeight => 바코드의 높이를 설정한다. <px단위> default = 50px
+
