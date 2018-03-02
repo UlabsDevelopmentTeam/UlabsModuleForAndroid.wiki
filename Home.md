@@ -6,6 +6,7 @@ Welcome to the UlabsModuleForAndroid wiki!
  * Network
  * TTS(Text to Speech)
  * Security
+ * HWPrinter
  * etc. Utils
 
 추후에 더 추가될 예정.
