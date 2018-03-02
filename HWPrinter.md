@@ -21,8 +21,9 @@
 1. 레이아웃의 background속성을 반드시 White(#ffffff)로 지정해야 한다.
 2. 레이아웃이 들어가는 최상단 부모에 xmlns:app="http://schemas.android.com/apk/res-auto" 를 추가한다.
 3. 레이아웃의 width, height는 px 값으로 설정해야 하며, 특히 height값은 480px를 넘지 않는 것을 권장한다. 왜냐하면 프린트되는 종이의 사이즈 때문이며, 종이 사이즈를 넘어가게되면 비정상적으로 출력된다.
-4. 기존의 margin, padding, gravity 속성은 경우에 따라서 사용해도 된다. 다만 Preview에서 이상하게 출력되거나 의도치 않는 결과가 나올 가능성이 있다.
-5. AndroidStudio의 버그로 인해 뷰의 내용이 지정한 px영역을 넘어가는 경우가 있다. 그러나 출력물은 의도된 대로 나올 것이다. 그러므로 유의해서 레이아웃을 구성하자.
+4. 기존의 margin, padding, gravity, weight 속성은 경우에 따라서 사용해도 된다. 다만 Preview에서 이상하게 출력되거나 의도치 않는 결과가 나올 가능성이 있다.
+5. AndroidStudio의 버그로 인해 뷰의 내용이 지정한 px영역을 넘어가는 경우가 있다. 그러나 출력물은 의도된 대로 나올 것이다. 그러므로 
+이상하게 나와도 당황하지말자!
 ### Custom View 소개
 ### HWPrintTextView
  - 기본적인 TextView역할을 한다.
@@ -42,4 +43,136 @@
     * app:code => 바코드로 표시될 string값을 설정한다. 이 값을 설정하지 않으면 아무것도 나오지 않는다.
     * app:barcodeWidth => 바코드의 넓이를 설정한다. <px단위> default = 100px
     * app:barcodeHeight => 바코드의 높이를 설정한다. <px단위> default = 50px
+### 예시
+<pre><code>
+&lt;LinearLayout                                                        
+    android:id="@+id/layout_print"                                   
+    android:layout_width="550px"                                     
+    android:layout_height="480px"                                    
+    android:orientation="vertical"                                   
+    android:background="#ffffff"                                     
+    &gt;                                                                
+                                                                     
+    &lt;LinearLayout                                                    
+        android:layout_width="match_parent"                          
+        android:layout_height="wrap_content"                         
+        android:orientation="vertical"                               
+        android:background="#ffffff"                                 
+        android:paddingTop="10px"                                    
+        android:paddingBottom="50px"                                 
+        &gt;                                                            
+        &lt;LinearLayout                                                
+            android:layout_width="match_parent"                      
+            android:layout_height="wrap_content"                     
+            android:orientation="vertical"                           
+            &gt;                                                        
+            &lt;LinearLayout                                            
+                android:layout_width="match_parent"                  
+                android:layout_height="wrap_content"                 
+                android:orientation="vertical"                       
+                &gt;                                                    
+                &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView
+                    android:id="@+id/print_text_title"               
+                    android:layout_width="match_parent"              
+                    android:layout_height="wrap_content"             
+                    android:background="#ffffff"                     
+                    app:text="교육 제목\n???"                            
+                    app:textSize="40"                                
+                    app:textAlign="center"                           
+                    /&gt;                                               
+                &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView
+                    android:id="@+id/print_text_title2"              
+                    android:layout_width="match_parent"              
+                    android:layout_height="wrap_content"             
+                    android:background="#ffffff"                     
+                    app:text="교육 부제목"                                
+                    app:textSize="40"                                
+                    app:textAlign="center"                           
+                    /&gt;                                               
+            &lt;/LinearLayout&gt;                                          
+        &lt;/LinearLayout&gt;                                              
+                                                                     
+        &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintLineView        
+            android:layout_width="match_parent"                      
+            android:layout_height="wrap_content"                     
+            /&gt;                                                       
+    &lt;/LinearLayout&gt;                                                  
+                                                                     
+                                                                     
+    &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView            
+        android:id="@+id/print_text_name"                            
+        android:layout_width="match_parent"                          
+        android:layout_height="wrap_content"                         
+        android:background="#ffffff"                                 
+        app:text="유 랩 스"                                             
+        app:textSize="140"                                           
+        app:textAlign="center"                                       
+        app:textStyle="bold"                                         
+        /&gt;                                                           
+    &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView            
+        android:id="@+id/print_text_area"                            
+        android:layout_width="match_parent"                          
+        android:layout_height="wrap_content"                         
+        android:background="#ffffff"                                 
+        app:text="소속"                                                
+        app:textSize="35"                                            
+        app:textAlign="center"                                       
+        app:textColorMode="black"                                    
+        /&gt;                                                           
+    &lt;LinearLayout                                                    
+        android:layout_width="match_parent"                          
+        android:layout_height="wrap_content"                         
+        android:gravity="center"                                     
+        android:layout_marginTop="10px"                              
+        &gt;                                                            
+        &lt;com.ulabs.ulabsmodule.hwprinter.view.HWBarcodeView          
+            android:id="@+id/print_barcode"                          
+            android:layout_width="wrap_content"                      
+            android:layout_height="wrap_content"                     
+            app:code="12345678"                                      
+            app:barcodeWidth="400"                                   
+            app:barcodeHeight="60"                                   
+            /&gt;                                                       
+    &lt;/LinearLayout&gt;                                                  
+                                                                     
+    &lt;LinearLayout                                                    
+        android:layout_marginTop="15px"                              
+        android:layout_width="match_parent"                          
+        android:layout_height="60px"                                 
+        android:background="#000000"                                 
+        android:gravity="center"                                     
+        &gt;                                                            
+        &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView        
+            android:id="@+id/print_subject"                          
+            android:layout_width="match_parent"                      
+            android:layout_height="wrap_content"                     
+            app:textColorMode="white"                                
+            app:text="주관 : 주관사"                                      
+            app:textSize="25"                                        
+            app:textStyle="bold"                                     
+            /&gt;                                                       
+                                                                     
+    &lt;/LinearLayout&gt;                                                  
+&lt;/LinearLayout&gt;                                                      
+</code></pre>
+## 2. 만든 레이아웃을 Bitmap 객체로 만들기
+ - 이 과정은 절대로 복잡하지 않다. Layout을 findViewById()를 이용하여 Layout객체를 만들고 다음과 같이 구현하면 된다.
+<pre><code>
+layout_print = findViewById(R.id.layout_print);
 
+layout_print.buildDrawingCache();                     
+Bitmap printedBitmap = layout_print.getDrawingCache();
+</code></pre>
+ - 유의할 점 => 이 로직은 onCreate()에서는 구현해서는 안된다. 레이아웃이 그려지는 시점이기 때문에 Bitmap객체가 null이다.
+## 3. 만든 Bitmap 객체를 이용하여 출력
+ - 이 과정도 다음과 같이 단순히 API를 호출하면 끝난다.
+<pre><code>
+if(printedBitmap != null){                                                                 
+    HWBitmapPrinting.generate(this, printedBitmap, HWBitmapPrinting.ALIGN_RIGHT, 550, 480);
+}                
+</code></pre>
+### HWBitmapPrinting.generate(context, bitmap, align, width, height) API
+ - 출력을 하기 위해서 반드시 호출해야하는 API이다.
+ - 세 번째 인자는 HWBitmapPrinting.ALIGN_LEFT, HWBitmapPrinting.ALIGN_RIGHT, HWBitmapPrinting.ALIGN_CENTER 중 하나가 들어간다.
+ - width, height는 int형 이며 px단위이다.
+ - generate(context, bitmap)을 호출 할 수도 있다. 이를 호출하면 align은 center, width와 height는 각각 550, 480으로 맞춰진다.  
