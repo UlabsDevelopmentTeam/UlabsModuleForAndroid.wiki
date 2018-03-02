@@ -1,19 +1,20 @@
 # HWPrinter 소개
  - 이 모듈은 Ulabs에서 주로 사용하는 HP-083 프린터와 단말기를 USB로 연결시 상호작용 할 수 있게 하는 모듈이다.
- - 이 모듈은 프린터 기기의 제약사항으로 인해 유의해야할 사항이 많다. 개발시 주의사항을 반드시 명심하자!
+ - 이 모듈은 프린터 기기의 제약사항으로 인해 유의 해야 할 사항이 많다. 개발시 주의사항을 반드시 명심하자!
  - 이 모듈은 두가지 패키지로 나누어져 있으며 내용은 다음과 같다.
      * util : 프린트 작업을 수행하기 위한 class 및 프린터의 USB권한을 획득하기 위한 class
      * view : 프린트를 할 내용을 customizing하기 위해 사용하는 custom view class들이 존재
- - 프린팅을 하기 위해서 구현해야하는 순서는 다음과 같다
-   1) 프린팅 되는 layout 생성<br>
-   2) layout의 내용을 Bitmap객체로 변환<br>
-   3) Bitmap 객체를 이용하여 프린팅 API 호출<br>
+ - 프린팅을 하기 위해서 구현해야하는 순서는 다음과 같다.<br>
+   1) USB연결 허가 로직<br>
+   2) 프린팅 되는 layout 생성<br>
+   3) layout의 내용을 Bitmap객체로 변환<br>
+   4) Bitmap 객체를 이용하여 프린팅 API 호출<br>
 
 ## 사전 준비 : request USB Permission
- - 이 모듈을 지원하는 프린터는 USB로 단말기와 연결해야 하며, 단말기와 연결시 연결허가를 사용자에게서 받는다. 그러므로 이 모듈을 사용하기 위해서 허가를 요청할 수 있도록 구현해 놓아야 한다. 
+ - 이 모듈을 지원하는 프린터는 USB로 단말기와 연결해야 하며, 단말기와 연결시 반드시 연결 허가를 사용자에게서 받아야 한다. 그러므로 이 모듈을 사용하기 위해서는 허가를 요청할 수 있도록 구현해 놓아야 한다. 
  - 허가를 요청 하기 위해 필자는 두 가지 방법을 소개한다.
-    * 빈 액티비티를 이용한 request -> USB로 연결시 사용자에게 바로 허가 요청을 하므로 가장 direct한 방식.
-    * 모듈 내부에 있는 HWPrintUsbReceiver 를 이용한 방법. -> 프린터 사용이 필요한 시점에서 허가 요청을 받는 방식.
+    * 빈 액티비티를 이용한 request 방법. -> USB로 연결시 사용자에게 바로 허가 요청을 하므로 가장 direct한 방식.
+    * 모듈 내부에 있는 HWPrintUsbReceiver 를 이용한 방법. -> 프린터 사용이 필요한 시점에서 허가 요청을 받도록 구현 가능.
 ### 1) 빈 액티비티를 이용한 request USB Permission
  - 우선 빈 Activity를 만든다. 그 다음 Manifest에서 다음과 같이 등록해준다.
 <pre><code>
@@ -41,6 +42,32 @@ public class TestActivity3 extends Activity {
 }
 </code></pre>
  - 이렇게 구현하면 USB 연결 시 바로 permission을 요청하며 요청 허가시 빈 액티비티가 실행되고 토스트를 던진 다음 빈 액티비티는 종료되게 된다.
+### 2) HWPrintUsbReceiver를 이용한 권한 요청
+ - 이 방법은 모듈에 정의되어 있는 BR인 HWPrintUsbReceiver class를 동적으로 등록하고, 이 리시버에 요청시 호출되는 콜백 메소드를 이용하여 권한을 요청한다. 다음과 같이 리시버와 콜백을 등록하고 이를 Broadcasting하기 위해 이용할 PendingIntent를 만든다.
+<pre><code>
+HWPrintUsbReceiver receiver = new HWPrintUsbReceiver();                                                          
+receiver.setOnUSBPermissionCallback(new OnUSBPermissionCallback() {                                              
+    @Override                                                                                                    
+    public void onPermissionGranted() {
+        //callback 호출시 행동, 이 로직은 프린트 로직                                                                          
+        layout_print.buildDrawingCache();                                                                        
+        Bitmap printedBitmap = layout_print.getDrawingCache();                                                   
+                                                                                                                 
+        if(printedBitmap != null){                                                                               
+            HWBitmapPrinting.generate(TestActivity2.this, printedBitmap, HWBitmapPrinting.ALIGN_RIGHT, 550, 480);
+        }                                                                                                        
+    }                                                                                                            
+});                                                                                                              
+permissionIntent = PendingIntent.getBroadcast(this,0, new Intent(HWPrintUsbReceiver.ACTION_USB_PERMISSION), 0);  
+IntentFilter filter = new IntentFilter(HWPrintUsbReceiver.ACTION_USB_PERMISSION);                                
+registerReceiver(receiver, filter);                                                                              
+</code></pre>
+ - 그 다음 Permission을 요청해야하는 시점에 아래 로직을 호출한다.
+<pre><code>
+HWPrintDriver printDriver = new HWPrintDriver(this);
+printDriver.requestPermission(permissionIntent);    
+</code></pre>
+만약 최초 click시 퍼미션을 요청하고자 한다면 onClick()에서 위의 로직을 호출하면 된다. 
 ## 1. Printing 되는 layout 구성
  - 이 모듈을 사용하여 프린팅 하기 위해서는 가장 먼저 프린팅의 대상이 되는 Bitmap 객체를 만드는 것이다.
  - 이를 만들기 위해서는 우선 Bitmap 객체가 될 레이아웃을 미리 구성해야 한다. 그런데 프린터의 제약사항 때문에 기존에 안드로이드에서 제공하는 Widget들은 사용할 수 없다. 그러므로 view 패키지에 있는 커스텀뷰들을 활용하여 레이아웃을 구성해야 한다.
@@ -62,7 +89,7 @@ public class TestActivity3 extends Activity {
  - 속성
     * app:text => 입력될 텍스트를 설정한다.
     * app:textSize => 텍스트의 size를 설정한다. <px단위>, default = 50px
-    * app:Align => 텍스트의 정렬을 설정한다. <"center","left","right"> 중 하나로 설정한다. default = "center"
+    * app:textAlign => 텍스트의 정렬을 설정한다. <"center","left","right"> 중 하나로 설정한다. default = "center"
     * app:textStyle => 텍스트의 Style을 설정한다 <"normal","bold"> 중 하나로 설정한다. default = "normal"
     * app:textColorMode => 텍스트의 색상을 설정한다. 프린터 제약으로 인해 <"white","black"> 중 하나로 설정해야 한다. "black"이 기본값이다.
 ### HWLineView
@@ -207,4 +234,6 @@ if(printedBitmap != null){
  - 출력을 하기 위해서 반드시 호출해야하는 API이다.
  - 세 번째 인자는 HWBitmapPrinting.ALIGN_LEFT, HWBitmapPrinting.ALIGN_RIGHT, HWBitmapPrinting.ALIGN_CENTER 중 하나가 들어간다.
  - width, height는 int형 이며 px단위이다.
- - generate(context, bitmap)을 호출 할 수도 있다. 이를 호출하면 align은 center, width와 height는 각각 550, 480으로 맞춰진다.  
+ - generate(context, bitmap)을 호출 할 수도 있다. 이를 호출하면 align은 center, width와 height는 각각 550, 480으로 맞춰진다. 
+ - USB Permission 도 허가를 받았고, USB연결이 이상하지 않으며(기기불량, 연결 젠더 불량 등...), 연결된 프린터 기기가 HW-083기종이라면 문제없이 출력될 것이다.
+ 
