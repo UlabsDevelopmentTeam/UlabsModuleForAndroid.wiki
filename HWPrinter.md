@@ -9,6 +9,38 @@
    2) layout의 내용을 Bitmap객체로 변환<br>
    3) Bitmap 객체를 이용하여 프린팅 API 호출<br>
 
+## 사전 준비 : request USB Permission
+ - 이 모듈을 지원하는 프린터는 USB로 단말기와 연결해야 하며, 단말기와 연결시 연결허가를 사용자에게서 받는다. 그러므로 이 모듈을 사용하기 위해서 허가를 요청할 수 있도록 구현해 놓아야 한다. 
+ - 허가를 요청 하기 위해 필자는 두 가지 방법을 소개한다.
+    * 빈 액티비티를 이용한 request -> USB로 연결시 사용자에게 바로 허가 요청을 하므로 가장 direct한 방식.
+    * 모듈 내부에 있는 HWPrintUsbReceiver 를 이용한 방법. -> 프린터 사용이 필요한 시점에서 허가 요청을 받는 방식.
+### 1) 빈 액티비티를 이용한 request USB Permission
+ - 우선 빈 Activity를 만든다. 그 다음 Manifest에서 다음과 같이 등록해준다.
+<pre><code>
+&lt;activity android:name=".TestActivity3"&gt;                                                                             
+    &lt;intent-filter&gt;                                                                                                  
+        &lt;action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"/&gt;                                     
+    &lt;/intent-filter&gt;                                                                                                 
+    &lt;meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" android:resource="@xml/device_filter"/&gt;
+&lt;/activity&gt;                                                                                                          
+</code></pre>
+ - 여기서 device_filter는 모듈 내부에서 정의되어 있는 리소스이다.
+ - 빈 액티비티에서는 다음과 같이 구현한다.
+<pre><code>
+public class TestActivity3 extends Activity {
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        showToastAndFinish("HW-083 프린터가 연결되었습니다.");
+    }
+
+    private void showToastAndFinish(String msg){
+        Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+        finish();
+    }
+}
+</code></pre>
+ - 이렇게 구현하면 USB 연결 시 바로 permission을 요청하며 요청 허가시 빈 액티비티가 실행되고 토스트를 던진 다음 빈 액티비티는 종료되게 된다.
 ## 1. Printing 되는 layout 구성
  - 이 모듈을 사용하여 프린팅 하기 위해서는 가장 먼저 프린팅의 대상이 되는 Bitmap 객체를 만드는 것이다.
  - 이를 만들기 위해서는 우선 Bitmap 객체가 될 레이아웃을 미리 구성해야 한다. 그런데 프린터의 제약사항 때문에 기존에 안드로이드에서 제공하는 Widget들은 사용할 수 없다. 그러므로 view 패키지에 있는 커스텀뷰들을 활용하여 레이아웃을 구성해야 한다.
