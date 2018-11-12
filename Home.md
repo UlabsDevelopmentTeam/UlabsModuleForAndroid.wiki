@@ -10,3 +10,9 @@ Welcome to the UlabsModuleForAndroid wiki!
  * etc. Utils
 
 추후에 더 추가될 예정.
+
+* Android Studio 3.x 부터는 이 모듈을 불러올 때 아래의 모듈을 종속성으로 불러와야 에러 없이 실행된다.
+<pre><code>
+implementation 'com.android.volley:volley:1.1.0'
+implementation 'com.google.zxing:core:3.2.0'
+</code></pre>
