@@ -75,6 +75,7 @@ printDriver.requestPermission(permissionIntent);
      * HWPrintTextView - TextView와 같은 역할
      * HWPrintLineView - 가로 줄을 그릴 때 사용
      * HWBarcodeView - 바코드를 생성할 때 사용
+     * HWQRCodeView - QRCode를 생성할 때 사용
 
 ### Layout 구성시 유의 사항
 1. 레이아웃의 background속성을 반드시 White(#ffffff)로 지정해야 한다.
@@ -102,6 +103,10 @@ printDriver.requestPermission(permissionIntent);
     * app:code => 바코드로 표시될 string값을 설정한다. 이 값을 설정하지 않으면 아무것도 나오지 않는다.
     * app:barcodeWidth => 바코드의 넓이를 설정한다. <px단위> default = 100px
     * app:barcodeHeight => 바코드의 높이를 설정한다. <px단위> default = 50px
+### HWQRCodeView
+ - QRCode를 그리는데 사용되는 뷰이다. QRCode의 크기는 뷰의 사이즈와 동일하다.
+ - 속성
+    * app:qr_code_data => QRCode로 만들어질 데이터를 설정한다.
 ### 예시
 <pre><code>
 &lt;LinearLayout                                                        
