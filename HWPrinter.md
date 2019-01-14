@@ -93,6 +93,7 @@ printDriver.requestPermission(permissionIntent);
     * app:textAlign => 텍스트의 정렬을 설정한다. <"center","left","right"> 중 하나로 설정한다. default = "center"
     * app:textStyle => 텍스트의 Style을 설정한다 <"normal","bold"> 중 하나로 설정한다. default = "normal"
     * app:textColorMode => 텍스트의 색상을 설정한다. 프린터 제약으로 인해 <"white","black"> 중 하나로 설정해야 한다. "black"이 기본값이다.
+    * app:textSizeMeasureViewHeight => 텍스트의 size가 설정값과 관계없이 View의 height값을 따라가도록 하는 설정이다 boolean값이며, 기본값은 false이다.
 ### HWLineView
  - 가로줄을 그리는데 사용되는 단순한 뷰이다.
  - 속성
