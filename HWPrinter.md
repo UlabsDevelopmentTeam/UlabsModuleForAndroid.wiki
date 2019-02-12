@@ -27,7 +27,7 @@
 ```
  - 여기서 device_filter는 모듈 내부에서 정의되어 있는 리소스이다.
  - 빈 액티비티에서는 다음과 같이 구현한다.
-<pre><code>
+```Java
 public class TestActivity3 extends Activity {
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -40,7 +40,7 @@ public class TestActivity3 extends Activity {
         finish();
     }
 }
-</code></pre>
+```
  - 이렇게 구현하면 USB 연결 시 바로 permission을 요청하며 요청 허가시 빈 액티비티가 실행되고 토스트를 던진 다음 빈 액티비티는 종료되게 된다.
 ### 2) HWPrintUsbReceiver를 이용한 권한 요청
  - 이 방법은 모듈에 정의되어 있는 BR인 HWPrintUsbReceiver class를 동적으로 등록하고, 이 리시버에 요청시 호출되는 콜백 메소드를 이용하여 권한을 요청한다. 다음과 같이 리시버와 콜백을 등록하고 이를 Broadcasting하기 위해 이용할 PendingIntent를 만든다.
