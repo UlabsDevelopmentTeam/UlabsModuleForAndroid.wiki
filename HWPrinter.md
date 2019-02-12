@@ -44,7 +44,7 @@ public class TestActivity3 extends Activity {
  - 이렇게 구현하면 USB 연결 시 바로 permission을 요청하며 요청 허가시 빈 액티비티가 실행되고 토스트를 던진 다음 빈 액티비티는 종료되게 된다.
 ### 2) HWPrintUsbReceiver를 이용한 권한 요청
  - 이 방법은 모듈에 정의되어 있는 BR인 HWPrintUsbReceiver class를 동적으로 등록하고, 이 리시버에 요청시 호출되는 콜백 메소드를 이용하여 권한을 요청한다. 다음과 같이 리시버와 콜백을 등록하고 이를 Broadcasting하기 위해 이용할 PendingIntent를 만든다.
-<pre><code>
+```Java
 HWPrintUsbReceiver receiver = new HWPrintUsbReceiver();                                                          
 receiver.setOnUSBPermissionCallback(new OnUSBPermissionCallback() {                                              
     @Override                                                                                                    
@@ -61,12 +61,12 @@ receiver.setOnUSBPermissionCallback(new OnUSBPermissionCallback() {
 permissionIntent = PendingIntent.getBroadcast(this,0, new Intent(HWPrintUsbReceiver.ACTION_USB_PERMISSION), 0);  
 IntentFilter filter = new IntentFilter(HWPrintUsbReceiver.ACTION_USB_PERMISSION);                                
 registerReceiver(receiver, filter);                                                                              
-</code></pre>
+```
  - 그 다음 Permission을 요청해야하는 시점에 아래 로직을 호출한다.
-<pre><code>
+```Java
 HWPrintDriver printDriver = new HWPrintDriver(this);
 printDriver.requestPermission(permissionIntent);    
-</code></pre>
+```
 만약 최초 click시 퍼미션을 요청하고자 한다면 onClick()에서 위의 로직을 호출하면 된다. 
 ## 1. Printing 되는 layout 구성
  - 이 모듈을 사용하여 프린팅 하기 위해서는 가장 먼저 프린팅의 대상이 되는 Bitmap 객체를 만드는 것이다.
@@ -109,34 +109,34 @@ printDriver.requestPermission(permissionIntent);
  - 속성
     * app:qr_code_data => QRCode로 만들어질 데이터를 설정한다.
 ### 예시
-<pre><code>
-&lt;LinearLayout                                                        
+```Xml
+<LinearLayout                                                        
     android:id="@+id/layout_print"                                   
     android:layout_width="550px"                                     
     android:layout_height="480px"                                    
     android:orientation="vertical"                                   
     android:background="#ffffff"                                     
-    &gt;                                                                
+    >                                                                
                                                                      
-    &lt;LinearLayout                                                    
+    <LinearLayout                                                    
         android:layout_width="match_parent"                          
         android:layout_height="wrap_content"                         
         android:orientation="vertical"                               
         android:background="#ffffff"                                 
         android:paddingTop="10px"                                    
         android:paddingBottom="50px"                                 
-        &gt;                                                            
-        &lt;LinearLayout                                                
+        >                                                            
+        <LinearLayout                                                
             android:layout_width="match_parent"                      
             android:layout_height="wrap_content"                     
             android:orientation="vertical"                           
-            &gt;                                                        
-            &lt;LinearLayout                                            
+            >                                                        
+            <LinearLayout                                            
                 android:layout_width="match_parent"                  
                 android:layout_height="wrap_content"                 
                 android:orientation="vertical"                       
-                &gt;                                                    
-                &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView
+                >                                                    
+                <com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView
                     android:id="@+id/print_text_title"               
                     android:layout_width="match_parent"              
                     android:layout_height="wrap_content"             
@@ -144,8 +144,8 @@ printDriver.requestPermission(permissionIntent);
                     app:text="교육 제목\n???"                            
                     app:textSize="40"                                
                     app:textAlign="center"                           
-                    /&gt;                                               
-                &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView
+                    />;                                               
+                <com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView
                     android:id="@+id/print_text_title2"              
                     android:layout_width="match_parent"              
                     android:layout_height="wrap_content"             
@@ -153,18 +153,18 @@ printDriver.requestPermission(permissionIntent);
                     app:text="교육 부제목"                                
                     app:textSize="40"                                
                     app:textAlign="center"                           
-                    /&gt;                                               
-            &lt;/LinearLayout&gt;                                          
-        &lt;/LinearLayout&gt;                                              
+                    />                                               
+            </LinearLayout>                                          
+        </LinearLayout>                                              
                                                                      
-        &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintLineView        
+        <com.ulabs.ulabsmodule.hwprinter.view.HWPrintLineView        
             android:layout_width="match_parent"                      
             android:layout_height="wrap_content"                     
-            /&gt;                                                       
-    &lt;/LinearLayout&gt;                                                  
+            />                                                       
+    </LinearLayout>                                                  
                                                                      
                                                                      
-    &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView            
+    <com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView            
         android:id="@+id/print_text_name"                            
         android:layout_width="match_parent"                          
         android:layout_height="wrap_content"                         
@@ -173,8 +173,8 @@ printDriver.requestPermission(permissionIntent);
         app:textSize="140"                                           
         app:textAlign="center"                                       
         app:textStyle="bold"                                         
-        /&gt;                                                           
-    &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView            
+        />                                                           
+    <com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView            
         android:id="@+id/print_text_area"                            
         android:layout_width="match_parent"                          
         android:layout_height="wrap_content"                         
@@ -183,31 +183,31 @@ printDriver.requestPermission(permissionIntent);
         app:textSize="35"                                            
         app:textAlign="center"                                       
         app:textColorMode="black"                                    
-        /&gt;                                                           
-    &lt;LinearLayout                                                    
+        />                                                           
+    <LinearLayout                                                    
         android:layout_width="match_parent"                          
         android:layout_height="wrap_content"                         
         android:gravity="center"                                     
         android:layout_marginTop="10px"                              
-        &gt;                                                            
-        &lt;com.ulabs.ulabsmodule.hwprinter.view.HWBarcodeView          
+        >                                                            
+        <com.ulabs.ulabsmodule.hwprinter.view.HWBarcodeView          
             android:id="@+id/print_barcode"                          
             android:layout_width="wrap_content"                      
             android:layout_height="wrap_content"                     
             app:code="12345678"                                      
             app:barcodeWidth="400"                                   
             app:barcodeHeight="60"                                   
-            /&gt;                                                       
-    &lt;/LinearLayout&gt;                                                  
+            />                                                       
+    </LinearLayout>                                                  
                                                                      
-    &lt;LinearLayout                                                    
+    <LinearLayout                                                    
         android:layout_marginTop="15px"                              
         android:layout_width="match_parent"                          
         android:layout_height="60px"                                 
         android:background="#000000"                                 
         android:gravity="center"                                     
-        &gt;                                                            
-        &lt;com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView        
+        >                                                            
+        <com.ulabs.ulabsmodule.hwprinter.view.HWPrintTextView        
             android:id="@+id/print_subject"                          
             android:layout_width="match_parent"                      
             android:layout_height="wrap_content"                     
@@ -215,27 +215,27 @@ printDriver.requestPermission(permissionIntent);
             app:text="주관 : 주관사"                                      
             app:textSize="25"                                        
             app:textStyle="bold"                                     
-            /&gt;                                                       
+            />                                                       
                                                                      
-    &lt;/LinearLayout&gt;                                                  
-&lt;/LinearLayout&gt;                                                      
-</code></pre>
+    </LinearLayout>                                                  
+</LinearLayout>                                                      
+```
 ## 2. 만든 레이아웃을 Bitmap 객체로 만들기
  - 이 과정은 절대로 복잡하지 않다. Layout을 findViewById()를 이용하여 Layout객체를 만들고 다음과 같이 구현하면 된다.
-<pre><code>
+```Java
 layout_print = findViewById(R.id.layout_print);
 
 layout_print.buildDrawingCache();                     
 Bitmap printedBitmap = layout_print.getDrawingCache();
-</code></pre>
+```
  - 유의할 점 => 이 로직은 onCreate()에서는 구현해서는 안된다. 레이아웃이 그려지는 시점이기 때문에 Bitmap객체가 null이다.
 ## 3. 만든 Bitmap 객체를 이용하여 출력
  - 이 과정도 다음과 같이 단순히 API를 호출하면 끝난다.
-<pre><code>
+```Java
 if(printedBitmap != null){                                                                 
     HWBitmapPrinting.generate(this, printedBitmap, HWBitmapPrinting.ALIGN_RIGHT, 550, 480);
 }                
-</code></pre>
+```
 ### HWBitmapPrinting.generate(context, bitmap, align, width, height) API
  - 출력을 하기 위해서 반드시 호출해야하는 API이다.
  - 세 번째 인자는 HWBitmapPrinting.ALIGN_LEFT, HWBitmapPrinting.ALIGN_RIGHT, HWBitmapPrinting.ALIGN_CENTER 중 하나가 들어간다.
