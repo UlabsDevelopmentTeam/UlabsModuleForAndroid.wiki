@@ -17,14 +17,14 @@
     * 모듈 내부에 있는 HWPrintUsbReceiver 를 이용한 방법. -> 프린터 사용이 필요한 시점에서 허가 요청을 받도록 구현 가능.
 ### 1) 빈 액티비티를 이용한 request USB Permission
  - 우선 빈 Activity를 만든다. 그 다음 Manifest에서 다음과 같이 등록해준다.
-<pre><code>
-&lt;activity android:name=".TestActivity3"&gt;                                                                             
-    &lt;intent-filter&gt;                                                                                                  
-        &lt;action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"/&gt;                                     
-    &lt;/intent-filter&gt;                                                                                                 
-    &lt;meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" android:resource="@xml/device_filter"/&gt;
-&lt;/activity&gt;                                                                                                          
-</code></pre>
+```Xml
+<activity android:name=".TestActivity3">                                                                             
+    <intent-filter>                                                                                                  
+        <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"/>                                     
+    </intent-filter>                                                                                                 
+    <meta-data android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" android:resource="@xml/device_filter"/>
+</activity>                                                                                                          
+```
  - 여기서 device_filter는 모듈 내부에서 정의되어 있는 리소스이다.
  - 빈 액티비티에서는 다음과 같이 구현한다.
 <pre><code>
