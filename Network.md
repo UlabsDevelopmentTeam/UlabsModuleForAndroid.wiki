@@ -1,13 +1,16 @@
  이 API는 volley 라이브러리를 wrapping하여 만든 것이다. 요청을 하고자 할 때마다 만들어야 하는 Request<T> 객체로 인한 불편함을 해소하고자 함에 의의가 있다.<br>
  이 API는 추후에 기능 필요 여부에 따라 확장될 것이다.
 
+ version 6.0.0 이상 부터는 통신에러 발생시 통신이 성공할 때 까지 재시도하는 로직이 추가되었다.<br>
+이에 따라 retry 기능을 설정할 수 있는 API가 추가 되었다. 
+
 # 1. 권한 설정. 
  - 아래의 소스코드를 Manifest에 추가.
-<pre><code>
-&lt;uses-permission android:name="android.permission.INTERNET"/&gt;
-</code></pre>
+```Xml
+<uses-permission android:name="android.permission.INTERNET"/>
+```
 # 2. 사용법(예시)
-<pre><code>
+```Java
 public class MainActivity extends AppCompatActivity implements OnNetworkResponseListener{
     //통신 결과를 받기 위해선 OnNetworkResponseListener 를 반드시 구현한다
     @Override
@@ -37,7 +40,7 @@ public class MainActivity extends AppCompatActivity implements OnNetworkResponse
         Log.d("ljm2006", result);
     }
 }
-</code></pre>
+```
 # 3. API 정보
 **1)사용가능한 요청 타입**<br>
 -get<br>
@@ -46,14 +49,14 @@ public class MainActivity extends AppCompatActivity implements OnNetworkResponse
 -put<br>
 <br>
 **2) Method 정보**
-1. public void requireStringData(int method, final String url)<br>
+### 1. public void requireStringData(int method, final String url)<br>
    public void requireStringData(int method, final String url, final Map<String, String> params)<br>
  - response 값이 string인 url에 요청하는 메소드이다. json값을 callback의 result값으로 받고자 하기 위해 구현했다.<br>
  파라미터가 필요한 경우 Map<String,String> 형식으로 값을 넣으면 된다.
-2. public void requireEuckrStringData(int method, final String url, final Map<String,String> params)<br>
+### 2. public void requireEuckrStringData(int method, final String url, final Map<String,String> params)<br>
  - 서버에서 보내주는 값의 Charset이 EUC-KR인 경우에는 이 메소드를 사용하며, 로직은 위의 메소드와 동일하다.<br>
-3. public void require(Request request)<br>
+### 3. public void require(Request request)<br>
  - string값이 아닌 다른 종류의 Request를 할 때 사용하는 general한 메소드다. 추가로 이 클래스가 확장되면 사용할 일이 없을 것이다.<br>
-4. public void setOnNetworkResponseListener(OnNetworkResponseListener listener)<br>
+### 4. public void setOnNetworkResponseListener(OnNetworkResponseListener listener)<br>
  - 위의 메소드들로 통신시 response를 받기 위한 callback을 설정하는 메소드이다.<br>
  
