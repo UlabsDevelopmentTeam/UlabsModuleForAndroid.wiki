@@ -13,7 +13,7 @@ Welcome to the UlabsModuleForAndroid wiki!
 
 * Android Studio 3.x 부터는 이 모듈을 불러올 때 아래의 모듈을 종속성으로 불러와야 에러 없이 실행된다.
 ```Gradle
-implementation 'com.ulabs:ulabsmodule:4.10.1'
+implementation 'com.ulabs:ulabsmodule:6.2.0'
 implementation 'com.android.volley:volley:1.1.0'
 implementation 'com.google.zxing:core:3.2.0'
 ```
