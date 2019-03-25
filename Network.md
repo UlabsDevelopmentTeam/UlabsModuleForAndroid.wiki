@@ -54,9 +54,12 @@ public class MainActivity extends AppCompatActivity implements OnNetworkResponse
  - response 값이 string인 url에 요청하는 메소드이다. json값을 callback의 result값으로 받고자 하기 위해 구현했다.<br>
  파라미터가 필요한 경우 Map<String,String> 형식으로 값을 넣으면 된다.
 ### 2. public void requireEuckrStringData(int method, final String url, final Map<String,String> params)<br>
- - 서버에서 보내주는 값의 Charset이 EUC-KR인 경우에는 이 메소드를 사용하며, 로직은 위의 메소드와 동일하다.<br>
+ - 통신하는 서버의 Charset이 EUC-KR인 경우에는 이 메소드를 사용하며, 로직은 위의 메소드와 동일하다.<br>
 ### 3. public void require(Request request)<br>
  - string값이 아닌 다른 종류의 Request를 할 때 사용하는 general한 메소드다. 추가로 이 클래스가 확장되면 사용할 일이 없을 것이다.<br>
 ### 4. public void setOnNetworkResponseListener(OnNetworkResponseListener listener)<br>
  - 위의 메소드들로 통신시 response를 받기 위한 callback을 설정하는 메소드이다.<br>
- 
+### 5. public void cancelRetry()<br>
+ - 네트워킹 에러 발생시 수행되는 통신 재시도를 멈추게하는 메소드.
+### 6.  public void setRetryInterval(long millis)
+ - 네트워킹 에러 발생시 수행되는 통신 재시도를 몇 ms간격으로 수행하는 지 설정하는 메소드. default = 1500ms
