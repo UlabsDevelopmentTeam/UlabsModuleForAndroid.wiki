@@ -30,7 +30,12 @@ public class MainActivity extends AppCompatActivity implements OnNetworkResponse
         UlabsNetwork.getInstance(this).requireStringData(UlabsNetwork.METHOD_POST, "http://httpbin.org/post", params);
 
     }
-
+    
+    @Override
+    public void onResume(){
+        super.onResume();
+        UlabsNetwork.getInstance(this).setOnNetworkResponseListener(this);
+    }
 
     @Override
     public void onResponse(String requestURL, String result) {
@@ -40,6 +45,20 @@ public class MainActivity extends AppCompatActivity implements OnNetworkResponse
     @Override
     public void onErrorResponse(String result) {
         Log.d("ljm2006", result);
+    }
+    // 6.0.0 이후 추가된 콜백
+    @Override
+    public void onTimeOut(String url) {
+    }
+
+    @Override
+    public void onRetry(String url) {
+        
+    }
+    // 6.3.0 이후 추가된 콜백
+    @Override
+    public void onRetryAttemptFinished(String url) {
+        
     }
 }
 ```
