@@ -4,7 +4,7 @@
  version 6.0.0 이상 부터는 통신에러 발생시 통신이 성공할 때 까지 재시도하는 로직이 추가되었다.<br>
 이에 따라 retry 기능을 설정할 수 있는 API가 추가 되었다. 
 
- version 6.3.0 이상 부터는 재시도 횟수를 api호출시 설정할 수 있도록 변경되었으며, 클라이언트에서 재시도 횟수를 제한하기 위해 불필요한 로직을 구현할 필요가 없어졌다.
+ version 6.3.0 이상 부터는 재시도 횟수를 api호출시 설정할 수 있도록 변경되었으며, 클라이언트에서 재시도 횟수를 제한하기 위해 불필요한 로직을 구현할 필요가 없어졌다. default retry 횟수는 3번으로 설정되어 있다.
 
 # 1. 권한 설정. 
  - 아래의 소스코드를 Manifest에 추가.
@@ -20,7 +20,6 @@ public class MainActivity extends AppCompatActivity implements OnNetworkResponse
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         //단순 호출.
-        UlabsNetwork.getInstance(this).setOnNetworkResponseListener(this);//리스너 구현
         UlabsNetwork.getInstance(this).requireStringData(UlabsNetwork.METHOD_GET, "http://www.google.com");
 
         //요청에 파라미터가 필요한 경우.
@@ -34,7 +33,7 @@ public class MainActivity extends AppCompatActivity implements OnNetworkResponse
     @Override
     public void onResume(){
         super.onResume();
-        UlabsNetwork.getInstance(this).setOnNetworkResponseListener(this);
+        UlabsNetwork.getInstance(this).setOnNetworkResponseListener(this);//리스너 구현
     }
 
     @Override
@@ -71,10 +70,12 @@ public class MainActivity extends AppCompatActivity implements OnNetworkResponse
 <br>
 **2) Method 정보**
 ### 1. public void requireStringData(int method, final String url)<br>
-   public void requireStringData(int method, final String url, final Map<String, String> params)<br>
+###   public void requireStringData(int method, final String url, final Map<String, String> params)<br>
+### public void requireStringData(final int method, final String url, final Map<String, String> params, final int retryCount)<br>
  - response 값이 string인 url에 요청하는 메소드이다. json값을 callback의 result값으로 받고자 하기 위해 구현했다.<br>
  파라미터가 필요한 경우 Map<String,String> 형식으로 값을 넣으면 된다.
 ### 2. public void requireEuckrStringData(int method, final String url, final Map<String,String> params)<br>
+### public void requireEuckrStringData(final int method, final String url, final Map<String,String> params, final int retryCount)<br>
  - 통신하는 서버의 Charset이 EUC-KR인 경우에는 이 메소드를 사용하며, 로직은 위의 메소드와 동일하다.<br>
 ### 3. public void require(Request request)<br>
  - string값이 아닌 다른 종류의 Request를 할 때 사용하는 general한 메소드다. 추가로 이 클래스가 확장되면 사용할 일이 없을 것이다.<br>
