@@ -23,6 +23,11 @@
 <pre><code>
     ttsManager.speck("안녕하세요", 1.0f, 1.0f, TTSManager.QUEUE_MODE_FLUSH);
 </code></pre>
+## void changeLanguageLocale(Locale locale)
+ - 이 API를 호출하면 tts의 Language Locale 설정을 변경할 수 있게 해준다.
+<pre><code>
+     ttsManager.changeLanguageLocale(Locale.KOREAN);
+</code></pre>
 ## void shutDown()
  - 이 api를 사용하면 매니져 클래스 내부의 TextToSpeech 객체를 가비지 컬렉션 할 수 있게 된다. 메모리 관리를 위해 onDestroy() 같은 종료되는 로직이 호출되는 곳에 꼭 호출해주자
  - 예시
